@@ -1,4 +1,5 @@
 import requests as req
+from send_email import send_email
 
 api_key = "8a15b48409bb4ec2b511dccdcff6c4f9"
 url = ("https://newsapi.org/v2/everything?q=tesla"
@@ -12,9 +13,15 @@ request = req.get(url)
 # using .json()
 content = request.json()
 
-for article in content["articles"]:
-    print("Author: ", article["author"])
-    print("Title: ", article["title"])
+# To access the title
+test_email = content["articles"][0]["title"]
 
+body = ""
+for article in content["articles"]:
+       body = body + article["title"] + "\n" + article["description"] + 2 * "\n"
+
+# Encode the text
+body = body.encode("utf-8")
+send_email(body)
 
 
